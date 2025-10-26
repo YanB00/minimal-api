@@ -1,13 +1,13 @@
+using System.Data.Common;
 using MinimalApi.Dominio.Entidades;
-using MinimalApi.DTOs;
-using MinimalApi.Infraestrutura.Db;
 using MinimalApi.Dominio.Interfaces;
+using MinimalApi.DTos;
+using MinimalApi.Infraestrutura.Db;
 
 namespace MinimalApi.Dominio.Servicos;
 
-public class AdministradorServico : IAdministradorServico
-{
-    private readonly DbContexto _contexto;
+public class AdministradorServico : iAdministradorServico
+{ private readonly DbContexto _contexto;
     public AdministradorServico(DbContexto contexto)
     {
         _contexto = contexto;

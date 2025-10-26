@@ -59,7 +59,7 @@ public class AdministradorServicoTest
         adm.Senha = "teste";
         adm.Perfil = "Adm";
 
-        var administradorServico = new AdministradorServico(context);
+        var administradorServico = new AdministradorServico (context);
 
         // Act
         administradorServico.Incluir(adm);

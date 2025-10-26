@@ -13,6 +13,7 @@ using MinimalApi.Dominio.Enuns;
 using MinimalApi.Dominio.Interfaces;
 using MinimalApi.Dominio.ModelViews;
 using MinimalApi.Dominio.Servicos;
+using MinimalApi.DTos;
 using MinimalApi.DTOs;
 using MinimalApi.Infraestrutura.Db;
 
@@ -43,8 +44,8 @@ public class Startup
 
         services.AddAuthorization();
 
-        services.AddScoped<IAdministradorServico, AdministradorServico>();
-        services.AddScoped<IVeiculoServico, VeiculoServico>();
+        services.AddScoped<iAdministradorServico, AdministradorServico>();
+        services.AddScoped<iVeiculoServico, VeiculoServico>();
 
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(options => {
@@ -132,7 +133,7 @@ public class Startup
                 return new JwtSecurityTokenHandler().WriteToken(token);
             }
 
-            endpoints.MapPost("/administradores/login", ([FromBody] LoginDTO loginDTO, IAdministradorServico administradorServico) => {
+            endpoints.MapPost("/administradores/login", ([FromBody] LoginDTO loginDTO, iAdministradorServico administradorServico) => {
                 var adm = administradorServico.Login(loginDTO);
                 if(adm != null)
                 {
@@ -148,7 +149,7 @@ public class Startup
                     return Results.Unauthorized();
             }).AllowAnonymous().WithTags("Administradores");
 
-            endpoints.MapGet("/administradores", ([FromQuery] int? pagina, IAdministradorServico administradorServico) => {
+            endpoints.MapGet("/administradores", ([FromQuery] int? pagina, iAdministradorServico administradorServico) => {
                 var adms = new List<AdministradorModelView>();
                 var administradores = administradorServico.Todos(pagina);
                 foreach(var adm in administradores)
@@ -165,7 +166,7 @@ public class Startup
             .RequireAuthorization(new AuthorizeAttribute { Roles = "Adm" })
             .WithTags("Administradores");
 
-            endpoints.MapGet("/Administradores/{id}", ([FromRoute] int id, IAdministradorServico administradorServico) => {
+            endpoints.MapGet("/Administradores/{id}", ([FromRoute] int id, iAdministradorServico administradorServico) => {
                 var administrador = administradorServico.BuscaPorId(id);
                 if(administrador == null) return Results.NotFound();
                 return Results.Ok(new AdministradorModelView{
@@ -178,7 +179,7 @@ public class Startup
             .RequireAuthorization(new AuthorizeAttribute { Roles = "Adm" })
             .WithTags("Administradores");
 
-            endpoints.MapPost("/administradores", ([FromBody] AdministradorDTO administradorDTO, IAdministradorServico administradorServico) => {
+            endpoints.MapPost("/administradores", ([FromBody] AdministradorDTO administradorDTO, iAdministradorServico administradorServico) => {
                 var validacao = new ErrosDeValidacao{
                     Mensagens = new List<string>()
                 };
@@ -232,7 +233,7 @@ public class Startup
                 return validacao;
             }
 
-            endpoints.MapPost("/veiculos", ([FromBody] VeiculoDTO veiculoDTO, IVeiculoServico veiculoServico) => {
+            endpoints.MapPost("/veiculos", ([FromBody] VeiculoDTO veiculoDTO, iVeiculoServico veiculoServico) => {
                 var validacao = validaDTO(veiculoDTO);
                 if(validacao.Mensagens.Count > 0)
                     return Results.BadRequest(validacao);
@@ -250,13 +251,13 @@ public class Startup
             .RequireAuthorization(new AuthorizeAttribute { Roles = "Adm,Editor" })
             .WithTags("Veiculos");
 
-            endpoints.MapGet("/veiculos", ([FromQuery] int? pagina, IVeiculoServico veiculoServico) => {
+            endpoints.MapGet("/veiculos", ([FromQuery] int? pagina, iVeiculoServico veiculoServico) => {
                 var veiculos = veiculoServico.Todos(pagina);
 
                 return Results.Ok(veiculos);
             }).RequireAuthorization().WithTags("Veiculos");
 
-            endpoints.MapGet("/veiculos/{id}", ([FromRoute] int id, IVeiculoServico veiculoServico) => {
+            endpoints.MapGet("/veiculos/{id}", ([FromRoute] int id, iVeiculoServico veiculoServico) => {
                 var veiculo = veiculoServico.BuscaPorId(id);
                 if(veiculo == null) return Results.NotFound();
                 return Results.Ok(veiculo);
@@ -265,7 +266,7 @@ public class Startup
             .RequireAuthorization(new AuthorizeAttribute { Roles = "Adm,Editor" })
             .WithTags("Veiculos");
 
-            endpoints.MapPut("/veiculos/{id}", ([FromRoute] int id, VeiculoDTO veiculoDTO, IVeiculoServico veiculoServico) => {
+            endpoints.MapPut("/veiculos/{id}", ([FromRoute] int id, VeiculoDTO veiculoDTO, iVeiculoServico veiculoServico) => {
                 var veiculo = veiculoServico.BuscaPorId(id);
                 if(veiculo == null) return Results.NotFound();
                 
@@ -285,7 +286,7 @@ public class Startup
             .RequireAuthorization(new AuthorizeAttribute { Roles = "Adm" })
             .WithTags("Veiculos");
 
-            endpoints.MapDelete("/veiculos/{id}", ([FromRoute] int id, IVeiculoServico veiculoServico) => {
+            endpoints.MapDelete("/veiculos/{id}", ([FromRoute] int id, iVeiculoServico veiculoServico) => {
                 var veiculo = veiculoServico.BuscaPorId(id);
                 if(veiculo == null) return Results.NotFound();
 

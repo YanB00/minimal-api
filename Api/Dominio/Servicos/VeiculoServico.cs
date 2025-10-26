@@ -1,14 +1,15 @@
-using MinimalApi.Dominio.Entidades;
-using MinimalApi.DTOs;
-using MinimalApi.Infraestrutura.Db;
-using MinimalApi.Dominio.Interfaces;
+using System.Data.Common;
 using Microsoft.EntityFrameworkCore;
+using MinimalApi.Dominio.Entidades;
+using MinimalApi.Dominio.Interfaces;
+using MinimalApi.DTos;
+using MinimalApi.Infraestrutura.Db;
 
 namespace MinimalApi.Dominio.Servicos;
 
-public class VeiculoServico : IVeiculoServico
+public class VeiculoServico : iVeiculoServico
 {
-    private readonly DbContexto _contexto;
+   private readonly DbContexto _contexto;
     public VeiculoServico(DbContexto contexto)
     {
         _contexto = contexto;
